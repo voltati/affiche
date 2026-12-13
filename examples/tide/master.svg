@@ -1,27 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="303mm" height="426mm" viewBox="-3 -3 303 426">
+<svg xmlns="http://www.w3.org/2000/svg" width="303mm" height="426mm" viewBox="-3 -3 303 426"
+  font-family="Arial, sans-serif" font-weight="700">
   <title>Tide — a fictional listening session</title>
+  <rect x="-3" y="-3" width="303" height="426" fill="#ff643e"/>
+  <rect x="-3" y="177" width="303" height="246" fill="#111c49"/>
+  <g fill="#111c49">
+    <text data-copy="edition" x="15" y="24" font-size="8" letter-spacing=".25">LISTENING SESSION 04</text>
+    <text data-copy="subject" x="282" y="24" font-size="8" text-anchor="end" letter-spacing=".25">FIELD RECORDINGS</text>
+    <g transform="translate(0 171) scale(1 1.63)">
+      <text id="name" data-copy="title" x="13" y="0" font-size="97" letter-spacing="-3" textLength="271" lengthAdjust="spacingAndGlyphs">TIDE</text>
+    </g>
+  </g>
+  <!-- A single editable title feeds both the solid type and its reflection.
+       Each horizontal aperture samples the reflected letters at a new offset. -->
   <defs>
-    <clipPath id="window"><rect x="-3" y="130" width="303" height="208"/></clipPath>
-    <g id="wave" fill="none" stroke="#001986" stroke-width="4">
-      <path d="M-50 0 C60 -80 105 85 180 0 S270 -50 350 0"/>
-      <path d="M-50 8 C60 -72 105 93 180 8 S270 -42 350 8"/>
-      <path d="M-50 16 C60 -64 105 101 180 16 S270 -34 350 16"/>
-      <path d="M-50 24 C60 -56 105 109 180 24 S270 -26 350 24"/>
-    </g>
+    <use id="echo" href="#name" transform="translate(0 181) scale(1 -2.36)"/>
   </defs>
-  <rect x="-3" y="-3" width="303" height="426" fill="#f3efde"/>
-  <g fill="#001986" font-family="Arial, sans-serif" font-weight="700">
-    <text data-copy="edition" x="16" y="23" font-size="7" letter-spacing=".5">LISTENING SESSION 04</text>
-    <text data-copy="venue" x="281" y="23" font-size="7" text-anchor="end" letter-spacing=".5">PIER HALL</text>
-    <text data-copy="title" x="15" y="115" font-size="97" textLength="267" lengthAdjust="spacingAndGlyphs">TIDE</text>
-    <g clip-path="url(#window)">
-      <rect x="-3" y="130" width="303" height="208" fill="#fc5b34"/>
-      <use href="#wave" y="130"/><use href="#wave" y="162"/><use href="#wave" y="194"/>
-      <use href="#wave" y="226"/><use href="#wave" y="258"/><use href="#wave" y="290"/>
-      <use href="#wave" y="322"/><use href="#wave" y="354"/><use href="#wave" y="386"/>
-    </g>
-    <text data-copy="subject" x="16" y="357" font-size="9" letter-spacing="1">FIELD RECORDINGS</text>
-    <text data-copy="date" x="14" y="398" font-size="38" letter-spacing="-1">06 JUL</text>
-    <text data-copy="time" x="282" y="398" font-size="38" text-anchor="end" letter-spacing="-1">20:00</text>
+  <g fill="#ff643e" aria-hidden="true">
+    <svg x="-3" y="181.0" width="303" height="2.6" viewBox="-3.0 181.0 303 2.6" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="183.7" width="303" height="2.7" viewBox="1.3 183.7 303 2.7" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="186.4" width="303" height="2.7" viewBox="-2.4 186.4 303 2.7" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="189.4" width="303" height="2.8" viewBox="-7.7 189.4 303 2.8" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="192.4" width="303" height="2.9" viewBox="-10.6 192.4 303 2.9" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="195.7" width="303" height="2.9" viewBox="-4.6 195.7 303 2.9" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="199.0" width="303" height="2.9" viewBox="-1.1 199.0 303 2.9" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="202.5" width="303" height="3.0" viewBox="-0.9 202.5 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="206.1" width="303" height="3.0" viewBox="-3.5 206.1 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="209.9" width="303" height="3.0" viewBox="0.6 209.9 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="213.8" width="303" height="3.0" viewBox="14.0 213.8 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="217.9" width="303" height="3.0" viewBox="2.8 217.9 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="222.1" width="303" height="3.0" viewBox="-10.3 222.1 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="226.4" width="303" height="3.0" viewBox="-22.9 226.4 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="230.9" width="303" height="3.0" viewBox="-15.5 230.9 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="235.5" width="303" height="3.0" viewBox="-2.6 235.5 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="240.3" width="303" height="3.0" viewBox="-0.5 240.3 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="245.2" width="303" height="3.0" viewBox="1.9 245.2 303 3.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="250.2" width="303" height="2.9" viewBox="-0.1 250.2 303 2.9" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="255.4" width="303" height="2.9" viewBox="24.2 255.4 303 2.9" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="260.7" width="303" height="2.8" viewBox="14.7 260.7 303 2.8" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="266.2" width="303" height="2.8" viewBox="-9.8 266.2 303 2.8" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="271.8" width="303" height="2.7" viewBox="-30.0 271.8 303 2.7" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="277.5" width="303" height="2.6" viewBox="-32.5 277.5 303 2.6" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="283.4" width="303" height="2.6" viewBox="-6.2 283.4 303 2.6" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="289.4" width="303" height="2.5" viewBox="-1.8 289.4 303 2.5" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="295.6" width="303" height="2.4" viewBox="7.6 295.6 303 2.4" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="301.9" width="303" height="2.3" viewBox="0.4 301.9 303 2.3" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="308.4" width="303" height="2.2" viewBox="26.5 308.4 303 2.2" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="314.9" width="303" height="2.1" viewBox="32.5 314.9 303 2.1" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="321.7" width="303" height="2.0" viewBox="-5.9 321.7 303 2.0" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="328.5" width="303" height="1.8" viewBox="-31.3 328.5 303 1.8" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="335.5" width="303" height="1.7" viewBox="-51.0 335.5 303 1.7" overflow="hidden"><use href="#echo"/></svg>
+    <svg x="-3" y="342.7" width="303" height="1.6" viewBox="-16.5 342.7 303 1.6" overflow="hidden"><use href="#echo"/></svg>
+  </g>
+  <g fill="#fff3d4">
+    <text data-copy="venue" x="15" y="356" font-size="14" letter-spacing=".2">PIER HALL</text>
+    <text data-copy="date" x="14" y="397" font-size="40" letter-spacing="-1.6">06 JUL</text>
+    <text data-copy="time" x="283" y="397" font-size="40" text-anchor="end" letter-spacing="-1.6">20:00</text>
   </g>
 </svg>

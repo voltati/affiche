@@ -4,6 +4,7 @@
   "height": 420,
   "bleed": 3,
   "safe": 12,
+  "focus": "venue",
   "copy": {
     "title": "TIDE",
     "subject": "FIELD RECORDINGS",

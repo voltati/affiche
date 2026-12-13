@@ -36,7 +36,7 @@ function guide(image, x, y, colour) {
   for (let j=y;j<h-y;j++) { draw(x,j); draw(w-x-1,j); }
 }
 
-export function studies(bytes, job, out) {
+export function studies(bytes, job, out, lines) {
   const full = PNG.sync.read(bytes);
   const px = v=>Math.round(v*full.width/(job.width+2*job.bleed));
   const py = v=>Math.round(v*full.height/(job.height+2*job.bleed));
@@ -45,7 +45,24 @@ export function studies(bytes, job, out) {
   PNG.bitblt(full,trim,x,y,trim.width,trim.height,0,0);
   const save = (name, image)=>writeFileSync(join(out,name+'.png'),encode(image));
   save('trim',trim);
-  save('distance',reduce(trim,180));
+  const previews={room:reduce(trim,640),distance:reduce(trim,180)};
+  save('distance',previews.distance);
+  save('room',previews.room);
+  if (job.focus) {
+    // The chosen line plus enough surrounding space to see its visual neighbours.
+    // Keep source proof resolution even when the two layouts use different sizes.
+    const {bounds}=lines.find(line=>line.key===job.focus);
+    const [l,t,r,b]=bounds;
+    const w=trim.width/job.width,h=trim.height/job.height;
+    const pad=Math.max(16,Math.round(.05*Math.min(trim.width,trim.height)));
+    const left=Math.max(0,Math.floor(w*l)-pad),top=Math.max(0,Math.floor(h*t)-pad);
+    const right=Math.min(trim.width,Math.ceil(w*r)+pad),bottom=Math.min(trim.height,Math.ceil(h*b)+pad);
+    const detail=sheet(right-left,bottom-top);
+    PNG.bitblt(trim,detail,left,top,detail.width,detail.height,0,0);
+    save('detail',detail);
+    previews.detail=detail;
+    previews.focus={key:job.focus,left,top,width:detail.width,height:detail.height};
+  }
   const grey=reduce(trim,800);
   for(let i=0;i<grey.data.length;i+=4) {
     const v=Math.round(grey.data[i]*.2126+grey.data[i+1]*.7152+grey.data[i+2]*.0722);
@@ -55,13 +72,18 @@ export function studies(bytes, job, out) {
   guide(full,x,y,[246,26,114,255]);
   guide(full,px(job.bleed+job.safe),py(job.bleed+job.safe),[0,191,255,255]);
   save('guides',full);
-  return reduce(trim,640);
+  return previews;
 }
 
 export function comparison(images) {
-  const {width:w,height:h}=images[0];
-  const out=sheet(images.length*(w+24)+24,h+48);
+  const height=Math.max(...images.map(img=>img.height));
+  const width=images.reduce((sum,img)=>sum+img.width+24,24);
+  const out=sheet(width,height+48);
   for (let i=0;i<out.data.length;i+=4) out.data.fill(214,i,i+3);
-  images.forEach((image,i)=>PNG.bitblt(image,out,0,0,w,h,24+i*(w+24),24));
+  let x=24;
+  for (const image of images) {
+    PNG.bitblt(image,out,0,0,image.width,image.height,x,24+Math.floor((height-image.height)/2));
+    x+=image.width+24;
+  }
   return encode(out);
 }

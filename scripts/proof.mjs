@@ -11,6 +11,8 @@ const executablePath = process.env.CHROME || (existsSync(chromium.executablePath
 import { PDFDocument } from 'pdf-lib';
 import { PNG } from 'pngjs';
 import { inspect } from './lib/inspect.mjs';
+import { critique } from './lib/critique.mjs';
+import { inspectInk } from './lib/ink.mjs';
 import { comparison, studies } from './lib/proofs.mjs';
 
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -26,6 +28,8 @@ function contract(input) {
   if (!copy || typeof copy!=='object' || Array.isArray(copy) ||
       Object.entries(copy).some(([k,v])=>!k || typeof v!=='string' || !v.trim()))
     throw Error('Supply a copy object of approved strings, or {} for an unlettered print');
+  if (input.focus!==undefined && (typeof input.focus!=='string' || !Object.hasOwn(copy,input.focus)))
+    throw Error('The optional focus must name a key in copy');
   return input;
 }
 
@@ -80,6 +84,7 @@ async function render(browser,project,name,job,dir,release) {
     await page.evaluate(()=>document.addEventListener('securitypolicyviolation',()=>document.documentElement.dataset.blocked='yes'));
     const metrics=await page.evaluate(inspect,{svg:source,job,pageWidth:width,pageHeight:height});
     const png=await page.screenshot({type:'png',animations:'disabled'});
+    await inspectInk(page,png,metrics);
     if (blocked.length || await page.evaluate(()=>document.documentElement.dataset.blocked))
       throw Error('External or unsupported resource. Embed every dependency.');
     if (print && !job.minPpi && metrics.images.length) metrics.warnings.push('Printer minimum PPI unspecified');
@@ -99,7 +104,8 @@ async function render(browser,project,name,job,dir,release) {
       }
       writeFileSync(join(dir,'master.svg'),source);
     }
-    const preview=studies(pixels,job,dir);
+    const preview=studies(pixels,job,dir,metrics.text);
+    if (preview.detail) result.focus=preview.focus;
     result.proofHash=hash(readFileSync(join(dir,'trim.png')));
     for (const warning of result.warnings) console.warn('WARN: '+name+': '+warning);
     return {preview,result};
@@ -108,12 +114,12 @@ async function render(browser,project,name,job,dir,release) {
 
 async function main() {
   const [mode,path,...extra]=process.argv.slice(2);
-  if (!['compare','proof','export'].includes(mode) || !path || extra.length)
-    throw Error('Usage: node scripts/proof.mjs compare|proof|export PROJECT');
+  if (!['compare','edit','proof','export'].includes(mode) || !path || extra.length)
+    throw Error('Usage: node scripts/proof.mjs compare|edit|proof|export PROJECT');
   const project=resolve(path);
   const config=readFileSync(join(project,'poster.json'),'utf8');
   const job=contract(JSON.parse(config));
-  const names=mode==='compare'?['a','b','c']:['master'];
+  const names=mode==='compare'?['a','b','c']:mode==='edit'?['master','rival']:['master'];
   const root=join(project,'_proofs');
   mkdirSync(root,{recursive:true});
   const run=mkdtempSync(join(root,'.pending-'));
@@ -122,20 +128,28 @@ async function main() {
   try {
     browser=await chromium.launch({executablePath});
     const results=[], previews=[];
+    let critiqueKey;
     for (const name of names) {
-      const dir=mode==='compare'?join(run,name):run;
+      const dir=names.length>1?join(run,name):run;
       mkdirSync(dir,{recursive:true});
       const {result,preview}=await render(browser,project,name,job,dir,mode==='export');
       results.push(result); previews.push(preview);
     }
-    if(mode==='compare') {
-      if(new Set(results.map(r=>r.proofHash)).size!==3) throw Error('Identical candidates within this comparison');
-      writeFileSync(join(run,'comparison.png'),comparison(previews));
+    if(names.length>1) {
+      if (new Set(results.map(r=>r.proofHash)).size!==names.length)
+        throw Error('Identical candidates within this comparison');
+      critiqueKey=critique(run,names,name=>({
+        distance:name+'/distance.png',room:name+'/room.png',trim:name+'/trim.png',tone:name+'/tone.png',
+        ...(job.focus ? {detail:name+'/detail.png'} : {})
+      }));
+      writeFileSync(join(run,'comparison.png'),comparison(previews.map(p=>p.room)));
+      writeFileSync(join(run,'distance-pair.png'),comparison(previews.map(p=>p.distance)));
+      if(job.focus) writeFileSync(join(run,'detail-pair.png'),comparison(previews.map(p=>p.detail)));
     }
     if (readFileSync(join(project,'poster.json'),'utf8')!==config ||
         results.some(r=>hash(readFileSync(join(project,r.source)))!==r.sourceHash))
       throw Error('Inputs changed during proofing. Run again.');
-    const report={mode,job,results,proofSource:mode==='export' && job.unit==='mm'?'PDF':'Chromium'};
+    const report={mode,job,results,critiqueKey,visualReview:'pending',inkSource:'Chromium',proofSource:mode==='export' && job.unit==='mm'?'PDF':'Chromium'};
     writeFileSync(join(run,'report.json'),JSON.stringify(report,null,2)+'\n');
     renameSync(run,dest);
     console.log(dest);
