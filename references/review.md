@@ -6,6 +6,10 @@ Start with only the unlabelled distance image. Hide it after a glance. Write the
 
 Give a fresh critic the anonymous images when permitted and available. Otherwise hide the rationale, shuffle the images and label your self-critique. Make a case for the most memorable picture, then the best alternative. What does the stronger one risk losing? If the viewer can read a date but cannot tell what the poster advertises, the answer is probably in the composition. If the event is clear but the venue vanishes, protect the image and repair that line. Name the one thing that should survive any edit.
 
+Ask what the image is **doing**. Could a viewer infer the medium, the action or the scale from one telltale detail, even with the explanatory line covered? Keep that detail clear of folds, frames, decorative marks and type. Change the instant or the point of view before adding a caption. Compare the strongest attempt to a version with the secondary motif removed. If a viewer remembers a shape but cannot read the name, test the name on the quietest contrasting plane.
+
+At full trim, follow the force in the picture. What carries the weight, what touches, what is attached, what passes in front? Resolve a near miss into a clean gap or unmistakable contact. With type, look where two marks almost become a third letter. Recheck the silhouette at distance after every correction. A rough can win. Rescue its best gesture before committing to a more polished alternative.
+
 For a dense bill, try finding a particular person, room and time using just the intermediate proof. Follow an adjacent line across columns. A room heading above a compact list can be worth more than a decorative border. Check long names against short ones at equal billing weight. For a notice, restate the necessary action. For an art print, describe the detail that justified moving closer.
 
 ## The last repair
