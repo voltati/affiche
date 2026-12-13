@@ -1,0 +1,16 @@
+{
+  "name": "affiche",
+  "description": "Poster design, proofs and print or screen exports",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "browser": "playwright install chromium",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0"
+  }
+}

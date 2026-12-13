@@ -1,0 +1,4 @@
+interface:
+  display_name: "Affiche"
+  short_description: "Design posters and proof their print or screen exports"
+  default_prompt: "Use $affiche to compare three poster directions and proof the strongest one at its final size."

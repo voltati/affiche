@@ -1,0 +1,15 @@
+{
+  "unit": "mm",
+  "width": 297,
+  "height": 420,
+  "bleed": 3,
+  "safe": 12,
+  "copy": {
+    "title": "TIDE",
+    "subject": "FIELD RECORDINGS",
+    "date": "06 JUL",
+    "time": "20:00",
+    "venue": "PIER HALL",
+    "edition": "LISTENING SESSION 04"
+  }
+}
